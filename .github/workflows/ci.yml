@@ -1,0 +1,30 @@
+
+name: CarCatalog DevOps CI
+
+on:
+  push:
+    branches:
+      - develop
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  repository-check:
+    name: Check repository
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository code
+        uses: actions/checkout@v4
+
+      - name: Verify README file
+        run: |
+          test -f README.md
+          echo "README file exists!"
+
+      - name: Display success message
+        run: echo "CarCatalog CI workflow completed!"
